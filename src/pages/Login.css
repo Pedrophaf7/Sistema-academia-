@@ -1,0 +1,88 @@
+/* Tela dividida: chamada da academia à esquerda, formulário à direita */
+.pagina-login {
+    display: flex;
+    min-height: 100vh;
+}
+
+.login-destaque {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    /* Brilho verde + listras diagonais, feitos só com CSS */
+    background:
+        radial-gradient(circle at 20% 80%, rgba(198, 244, 50, 0.18), transparent 55%),
+        repeating-linear-gradient(-45deg, #15171a 0 22px, #111215 22px 44px);
+    border-right: 3px solid var(--cor-destaque);
+}
+
+.login-marca {
+    margin: 0 0 32px;
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.login-destaque h1 {
+    margin: 0;
+    font-size: clamp(48px, 7vw, 96px);
+    color: var(--cor-texto);
+}
+
+.login-destaque h1 span {
+    color: var(--cor-destaque);
+}
+
+.login-destaque .login-texto {
+    max-width: 420px;
+    margin: 24px 0 0;
+    font-size: 17px;
+    color: var(--cor-texto-suave);
+}
+
+.formulario-login {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 520px;
+    padding: 60px;
+    background-color: var(--cor-painel);
+}
+
+.formulario-login h2 {
+    margin-bottom: 6px;
+    font-size: 32px;
+    color: var(--cor-texto);
+}
+
+.formulario-login .login-subtitulo {
+    margin: 0 0 30px;
+    color: var(--cor-texto-suave);
+}
+
+.formulario-login .botao {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* No celular, a chamada fica em cima e o formulário embaixo */
+@media (max-width: 800px) {
+    .pagina-login {
+        flex-direction: column;
+    }
+
+    .login-destaque {
+        padding: 40px 24px;
+        border-right: none;
+        border-bottom: 3px solid var(--cor-destaque);
+    }
+
+    .formulario-login {
+        max-width: none;
+        padding: 32px 24px;
+    }
+}

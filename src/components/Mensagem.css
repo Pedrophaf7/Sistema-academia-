@@ -1,0 +1,20 @@
+.mensagem {
+    max-width: 600px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-left: 4px solid;
+    border-radius: 0 6px 6px 0;
+    font-weight: 600;
+}
+
+.mensagem-sucesso {
+    background-color: rgba(61, 220, 132, 0.12);
+    border-left-color: var(--cor-sucesso);
+    color: var(--cor-sucesso);
+}
+
+.mensagem-erro {
+    background-color: rgba(255, 77, 79, 0.12);
+    border-left-color: var(--cor-perigo);
+    color: var(--cor-perigo);
+}

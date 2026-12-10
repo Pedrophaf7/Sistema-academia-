@@ -1,0 +1,13 @@
+.botao {
+    padding: 14px 20px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.botao:hover {
+    background-color: var(--cor-destaque-escuro);
+}

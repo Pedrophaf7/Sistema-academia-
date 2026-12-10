@@ -1,0 +1,84 @@
+/* =========================================================
+   TEMA DA ACADEMIA
+   As cores ficam em variáveis: troque aqui e o site todo muda.
+   ========================================================= */
+
+:root {
+    --cor-fundo: #0e0f11;          /* fundo geral, quase preto */
+    --cor-painel: #17191d;         /* cartões, tabelas, menu */
+    --cor-painel-claro: #20232a;   /* campos e linhas ao passar o mouse */
+    --cor-borda: #2c3038;
+    --cor-texto: #f2f3f5;
+    --cor-texto-suave: #9aa0aa;
+    --cor-destaque: #c6f432;       /* verde-limão, a cor de energia */
+    --cor-destaque-escuro: #a9d41c;
+    --cor-perigo: #ff4d4f;
+    --cor-sucesso: #3ddc84;
+
+    --fonte-titulo: 'Oswald', 'Arial Narrow', sans-serif;
+    --fonte-texto: 'Inter', system-ui, Arial, sans-serif;
+
+    font-family: var(--fonte-texto);
+    line-height: 1.5;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-top: 0;
+}
+
+a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+}
+
+button {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* Etiqueta arredondada para objetivo e especialidade (usada em várias páginas) */
+.etiqueta {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid rgba(198, 244, 50, 0.4);
+    border-radius: 999px;
+    background-color: rgba(198, 244, 50, 0.1);
+    color: var(--cor-destaque);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}

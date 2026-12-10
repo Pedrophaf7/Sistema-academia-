@@ -1,0 +1,100 @@
+.pagina-detalhes {
+    max-width: 800px;
+}
+
+.pagina-detalhes h1 {
+    margin: 10px 0 8px;
+    font-size: 44px;
+    color: var(--cor-texto);
+}
+
+.detalhes-voltar {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+}
+
+.detalhes-voltar:hover {
+    color: var(--cor-destaque);
+}
+
+.detalhes-data {
+    margin: 12px 0 24px;
+    color: var(--cor-texto-suave);
+}
+
+/* Três quadros lado a lado: peso, altura e IMC */
+.numeros-aluno {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.numero {
+    padding: 22px;
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.numero span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.numero strong {
+    font-family: var(--fonte-titulo);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--cor-texto);
+}
+
+.numero small {
+    margin-left: 4px;
+    font-size: 16px;
+    color: var(--cor-texto-suave);
+}
+
+/* O quadro do IMC ganha destaque verde */
+.numero-imc {
+    border-color: var(--cor-destaque);
+    background:
+        radial-gradient(circle at 100% 0%, rgba(198, 244, 50, 0.2), transparent 60%),
+        var(--cor-painel);
+}
+
+.numero-imc strong {
+    color: var(--cor-destaque);
+}
+
+.numero-imc p {
+    margin: 8px 0 0;
+    font-weight: 600;
+}
+
+.pagina-detalhes .botao-editar {
+    padding: 13px 26px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.pagina-detalhes .botao-editar:hover {
+    background-color: var(--cor-destaque-escuro);
+}
+
+@media (max-width: 700px) {
+    .numeros-aluno {
+        grid-template-columns: 1fr;
+    }
+}

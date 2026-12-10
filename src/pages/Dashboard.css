@@ -1,0 +1,65 @@
+/* Faixa de boas-vindas no topo do Dashboard */
+.banner-dashboard {
+    margin-bottom: 28px;
+    padding: 36px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(198, 244, 50, 0.22), transparent 50%),
+        var(--cor-painel);
+}
+
+.banner-etiqueta {
+    margin: 0 0 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+}
+
+.banner-dashboard h2 {
+    margin-bottom: 8px;
+    font-size: 48px;
+}
+
+.banner-dashboard p {
+    margin-top: 0;
+    color: var(--cor-texto-suave);
+}
+
+.atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.atalhos button {
+    padding: 12px 20px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.atalhos button:hover {
+    background-color: var(--cor-destaque-escuro);
+}
+
+.atalhos .atalho-secundario {
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.atalhos .atalho-secundario:hover {
+    background-color: var(--cor-painel-claro);
+}
+
+.indicadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}

@@ -1,0 +1,135 @@
+/* Estilos compartilhados pelas páginas Alunos e Treinadores */
+
+.pagina-lista {
+    max-width: 1100px;
+}
+
+.cabecalho-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cabecalho-lista h1 {
+    margin: 0;
+    font-size: 40px;
+    color: var(--cor-texto);
+}
+
+.dica-lista {
+    margin: -12px 0 18px;
+    color: var(--cor-texto-suave);
+}
+
+.botao-novo {
+    padding: 13px 20px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.botao-novo:hover {
+    background-color: var(--cor-destaque-escuro);
+}
+
+/* A tabela fica dentro de um "cartão" com cantos arredondados.
+   overflow-x: auto cria uma barra de rolagem lateral se a tabela não couber. */
+.tabela-rolagem {
+    overflow-x: auto;
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.tabela-lista {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+
+.tabela-lista th,
+.tabela-lista td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-lista tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-lista th {
+    background-color: var(--cor-painel-claro);
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+/* Linha que pode ser clicada para abrir os detalhes */
+.linha-clicavel {
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.linha-clicavel:hover {
+    background-color: var(--cor-painel-claro);
+}
+
+.linha-clicavel:hover td:first-child {
+    color: var(--cor-destaque);
+}
+
+.botao-acao {
+    padding: 7px 12px;
+    margin-right: 8px;
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.botao-acao:hover {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+}
+
+.botao-excluir {
+    color: var(--cor-perigo);
+    border-color: rgba(255, 77, 79, 0.5);
+}
+
+.botao-excluir:hover {
+    background-color: var(--cor-perigo);
+    border-color: var(--cor-perigo);
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .cabecalho-lista {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho-lista h1 {
+        font-size: 30px;
+    }
+
+    .tabela-lista th,
+    .tabela-lista td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .botao-acao {
+        margin: 2px 0;
+    }
+}

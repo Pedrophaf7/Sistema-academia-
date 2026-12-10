@@ -1,0 +1,22 @@
+.layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .conteudo {
+        padding: 16px;
+    }
+}

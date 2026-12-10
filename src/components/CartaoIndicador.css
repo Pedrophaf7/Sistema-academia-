@@ -1,0 +1,37 @@
+.cartao-indicador {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    padding: 24px;
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Faixa verde no topo do cartão */
+.cartao-indicador::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--cor-destaque);
+}
+
+.cartao-indicador h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--cor-texto-suave);
+}
+
+.cartao-indicador p {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cor-destaque);
+}

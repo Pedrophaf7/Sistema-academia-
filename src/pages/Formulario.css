@@ -1,0 +1,87 @@
+/* Estilos compartilhados pelos formulários de cadastro e edição */
+
+.pagina-formulario {
+    max-width: 560px;
+}
+
+.pagina-formulario h1 {
+    margin-bottom: 24px;
+    font-size: 40px;
+    color: var(--cor-texto);
+}
+
+/* O formulário vira um cartão escuro com faixa verde no topo */
+.pagina-formulario form {
+    padding: 28px;
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-destaque);
+    border-radius: 10px;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo-formulario label {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    padding: 13px 14px;
+    background-color: var(--cor-painel-claro);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.campo-formulario input::placeholder {
+    color: #6b717c;
+}
+
+/* Borda verde no campo em que o usuário está digitando */
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    border-color: var(--cor-destaque);
+    outline: none;
+}
+
+.pagina-formulario button {
+    padding: 13px 26px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.pagina-formulario button:hover {
+    background-color: var(--cor-destaque-escuro);
+}
+
+/* Botão desativado enquanto os dados estão sendo enviados */
+.pagina-formulario button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.pagina-formulario .botao-voltar {
+    margin-left: 10px;
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.pagina-formulario .botao-voltar:hover {
+    background-color: var(--cor-painel-claro);
+}

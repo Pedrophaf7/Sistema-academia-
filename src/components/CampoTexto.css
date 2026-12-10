@@ -1,0 +1,29 @@
+.campo-texto {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo-texto label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.campo-texto input {
+    width: 100%;
+    padding: 13px 14px;
+    background-color: var(--cor-painel-claro);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.campo-texto input:focus {
+    border-color: var(--cor-destaque);
+    outline: none;
+}

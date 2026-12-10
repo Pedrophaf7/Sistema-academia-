@@ -1,0 +1,69 @@
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    padding: 0 28px;
+    background-color: var(--cor-painel);
+    border-bottom: 3px solid var(--cor-destaque);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Quadrado com as iniciais, inclinado para dar ideia de movimento */
+.logo-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 18px;
+    transform: skewX(-10deg);
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--cor-texto);
+}
+
+.cabecalho h1 span {
+    color: var(--cor-destaque);
+}
+
+.logo p {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.cabecalho-frase {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cor-texto-suave);
+}
+
+@media (max-width: 700px) {
+    .cabecalho {
+        padding: 0 16px;
+    }
+
+    .cabecalho h1 {
+        font-size: 18px;
+    }
+
+    .cabecalho-frase {
+        display: none;
+    }
+}
