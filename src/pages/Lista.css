@@ -19,7 +19,7 @@
 }
 
 .dica-lista {
-    margin: -12px 0 18px;
+    margin: 0 0 18px;
     color: var(--cor-texto-suave);
 }
 
@@ -111,6 +111,60 @@
     background-color: var(--cor-perigo);
     border-color: var(--cor-perigo);
     color: white;
+}
+
+/* ----- Busca e filtro acima da tabela ----- */
+.filtros-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filtros-lista input,
+.filtros-lista select {
+    padding: 11px 14px;
+    background-color: var(--cor-painel);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.filtros-lista .campo-busca {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filtros-lista input:focus,
+.filtros-lista select:focus {
+    border-color: var(--cor-destaque);
+    outline: none;
+}
+
+.botao-limpar {
+    padding: 11px 16px;
+    background-color: transparent;
+    color: var(--cor-texto-suave);
+    border: 1px dashed var(--cor-borda);
+    border-radius: 6px;
+}
+
+.botao-limpar:hover {
+    color: var(--cor-texto);
+    border-color: var(--cor-texto-suave);
+}
+
+/* Títulos de coluna que ordenam a tabela ao clicar */
+.coluna-ordenavel {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.coluna-ordenavel:hover {
+    color: var(--cor-destaque);
 }
 
 @media (max-width: 700px) {

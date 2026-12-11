@@ -30,7 +30,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 16px;
 }
 
 .numero {
@@ -80,7 +80,52 @@
     font-weight: 600;
 }
 
+/* Telefone e idade, lado a lado */
+.dados-aluno {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dados-aluno div,
+.observacao-aluno {
+    padding: 16px 20px;
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+}
+
+.dados-aluno span,
+.observacao-aluno span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+.dados-aluno p,
+.observacao-aluno p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Observação com uma faixa amarela, para chamar atenção do treinador */
+.observacao-aluno {
+    margin-bottom: 28px;
+    border-left: 4px solid #f5c542;
+}
+
+/* white-space: pre-line mantém as quebras de linha que o usuário digitou */
+.observacao-aluno p {
+    white-space: pre-line;
+}
+
 .pagina-detalhes .botao-editar {
+    margin-top: 12px;
     padding: 13px 26px;
     background-color: var(--cor-destaque);
     color: var(--cor-fundo);
@@ -94,7 +139,8 @@
 }
 
 @media (max-width: 700px) {
-    .numeros-aluno {
+    .numeros-aluno,
+    .dados-aluno {
         grid-template-columns: 1fr;
     }
 }

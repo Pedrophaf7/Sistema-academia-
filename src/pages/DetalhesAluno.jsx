@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import PaginaLayout from '../components/PaginaLayout'
 import Mensagem from '../components/Mensagem'
+import { calcularIdade } from '../utilidades'
 import './DetalhesAluno.css'
 
 function DetalhesAluno() {
@@ -51,6 +52,9 @@ function DetalhesAluno() {
                 : imc < 30 ? 'Sobrepeso'
                     : 'Obesidade'
 
+    // Idade só existe se a data de nascimento foi preenchida
+    const idade = aluno.data_nascimento ? calcularIdade(aluno.data_nascimento) : null
+
     return (
         <PaginaLayout>
             <div className="pagina-detalhes">
@@ -82,6 +86,30 @@ function DetalhesAluno() {
                         <p>{classificacao}</p>
                     </div>
                 </div>
+
+                <div className="dados-aluno">
+                    <div>
+                        <span>Telefone</span>
+                        <p>{aluno.telefone || 'Não informado'}</p>
+                    </div>
+
+                    <div>
+                        <span>Idade</span>
+                        <p>
+                            {idade !== null
+                                ? idade + ' anos (nasceu em ' +
+                                  new Date(aluno.data_nascimento + 'T00:00:00').toLocaleDateString('pt-BR') + ')'
+                                : 'Não informada'}
+                        </p>
+                    </div>
+                </div>
+
+                {aluno.observacao && (
+                    <div className="observacao-aluno">
+                        <span>Observação</span>
+                        <p>{aluno.observacao}</p>
+                    </div>
+                )}
 
                 <button
                     className="botao-editar"

@@ -35,7 +35,8 @@
 }
 
 .campo-formulario input,
-.campo-formulario select {
+.campo-formulario select,
+.campo-formulario textarea {
     padding: 13px 14px;
     background-color: var(--cor-painel-claro);
     color: var(--cor-texto);
@@ -45,15 +46,50 @@
     font-size: 16px;
 }
 
-.campo-formulario input::placeholder {
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
     color: #6b717c;
 }
 
 /* Borda verde no campo em que o usuário está digitando */
 .campo-formulario input:focus,
-.campo-formulario select:focus {
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
     border-color: var(--cor-destaque);
     outline: none;
+}
+
+/* Dois campos lado a lado (peso e altura, telefone e nascimento) */
+.linha-campos {
+    display: flex;
+    gap: 16px;
+}
+
+.linha-campos .campo-formulario {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Textinho cinza "(opcional)" no rótulo */
+.opcional {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #6b717c;
+}
+
+/* A caixa de observação só pode crescer para baixo */
+.campo-formulario textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Contador de caracteres embaixo da observação */
+.contador {
+    margin-top: 6px;
+    align-self: flex-end;
+    color: var(--cor-texto-suave);
+    font-size: 12px;
 }
 
 .pagina-formulario button {
@@ -84,4 +120,11 @@
 
 .pagina-formulario .botao-voltar:hover {
     background-color: var(--cor-painel-claro);
+}
+
+@media (max-width: 600px) {
+    .linha-campos {
+        flex-direction: column;
+        gap: 0;
+    }
 }

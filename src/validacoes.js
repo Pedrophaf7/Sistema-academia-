@@ -1,7 +1,9 @@
+import { calcularIdade } from './utilidades'
+
 // Funções de validação usadas nos formulários.
 // Cada função devolve um texto de erro, ou '' (texto vazio) se estiver tudo certo.
 
-export function validarAluno(nome, peso, altura, objetivo) {
+export function validarAluno(nome, peso, altura, objetivo, telefone, dataNascimento) {
     if (nome.trim() === '' || peso === '' || altura === '' || objetivo === '') {
         return 'Preencha todos os campos obrigatórios.'
     }
@@ -15,6 +17,24 @@ export function validarAluno(nome, peso, altura, objetivo) {
 
     if (alturaNumero < 0.5 || alturaNumero > 2.6) {
         return 'Informe a altura em metros, entre 0.50 e 2.60 (ex.: 1.75).'
+    }
+
+    // Telefone é opcional, mas se for preenchido precisa ter DDD + número
+    if (telefone.trim() !== '') {
+        const somenteNumeros = telefone.replace(/\D/g, '')
+
+        if (somenteNumeros.length < 10 || somenteNumeros.length > 11) {
+            return 'Informe o telefone com DDD, ex.: (11) 91234-5678.'
+        }
+    }
+
+    // Data de nascimento é opcional, mas se for preenchida precisa fazer sentido
+    if (dataNascimento !== '') {
+        const idade = calcularIdade(dataNascimento)
+
+        if (idade < 5 || idade > 110) {
+            return 'Confira a data de nascimento: a idade precisa ficar entre 5 e 110 anos.'
+        }
     }
 
     return ''

@@ -4,6 +4,7 @@ import { supabase } from '../supabase'
 import PaginaLayout from '../components/PaginaLayout'
 import Mensagem from '../components/Mensagem'
 import { validarAluno } from '../validacoes'
+import { OBJETIVOS } from '../utilidades'
 import './Formulario.css'
 
 function NovoAluno() {
@@ -14,6 +15,9 @@ function NovoAluno() {
     const [peso, setPeso] = useState('')
     const [altura, setAltura] = useState('')
     const [objetivo, setObjetivo] = useState('')
+    const [telefone, setTelefone] = useState('')
+    const [dataNascimento, setDataNascimento] = useState('')
+    const [observacao, setObservacao] = useState('')
 
     const [erro, setErro] = useState('')
     const [salvando, setSalvando] = useState(false)
@@ -22,7 +26,7 @@ function NovoAluno() {
         e.preventDefault()
 
         // 1. Valida os dados antes de enviar
-        const mensagemErro = validarAluno(nome, peso, altura, objetivo)
+        const mensagemErro = validarAluno(nome, peso, altura, objetivo, telefone, dataNascimento)
 
         if (mensagemErro !== '') {
             setErro(mensagemErro)
@@ -33,13 +37,17 @@ function NovoAluno() {
         setSalvando(true)
 
         // 2. Envia para o Supabase (POST)
+        // Campos opcionais vazios são enviados como null (sem valor)
         const { error } = await supabase
             .from('alunos_academia')
             .insert({
                 nome: nome.trim(),
                 peso: Number(peso),
                 altura: Number(altura),
-                objetivo: objetivo
+                objetivo: objetivo,
+                telefone: telefone.trim() || null,
+                data_nascimento: dataNascimento || null,
+                observacao: observacao.trim() || null
             })
 
         setSalvando(false)
@@ -72,26 +80,28 @@ function NovoAluno() {
                         />
                     </div>
 
-                    <div className="campo-formulario">
-                        <label>Peso (kg) *</label>
-                        <input
-                            type="number"
-                            step="0.1"
-                            value={peso}
-                            onChange={(e) => setPeso(e.target.value)}
-                            placeholder="Ex.: 72.5"
-                        />
-                    </div>
+                    <div className="linha-campos">
+                        <div className="campo-formulario">
+                            <label>Peso (kg) *</label>
+                            <input
+                                type="number"
+                                step="0.1"
+                                value={peso}
+                                onChange={(e) => setPeso(e.target.value)}
+                                placeholder="Ex.: 72.5"
+                            />
+                        </div>
 
-                    <div className="campo-formulario">
-                        <label>Altura (m) *</label>
-                        <input
-                            type="number"
-                            step="0.01"
-                            value={altura}
-                            onChange={(e) => setAltura(e.target.value)}
-                            placeholder="Ex.: 1.75"
-                        />
+                        <div className="campo-formulario">
+                            <label>Altura (m) *</label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                value={altura}
+                                onChange={(e) => setAltura(e.target.value)}
+                                placeholder="Ex.: 1.75"
+                            />
+                        </div>
                     </div>
 
                     <div className="campo-formulario">
@@ -101,11 +111,43 @@ function NovoAluno() {
                             onChange={(e) => setObjetivo(e.target.value)}
                         >
                             <option value="">Selecione...</option>
-                            <option value="Emagrecimento">Emagrecimento</option>
-                            <option value="Hipertrofia">Hipertrofia</option>
-                            <option value="Condicionamento físico">Condicionamento físico</option>
-                            <option value="Saúde e qualidade de vida">Saúde e qualidade de vida</option>
+                            {OBJETIVOS.map((item) => (
+                                <option key={item} value={item}>{item}</option>
+                            ))}
                         </select>
+                    </div>
+
+                    <div className="linha-campos">
+                        <div className="campo-formulario">
+                            <label>Telefone <span className="opcional">(opcional)</span></label>
+                            <input
+                                type="tel"
+                                value={telefone}
+                                onChange={(e) => setTelefone(e.target.value)}
+                                placeholder="(11) 91234-5678"
+                            />
+                        </div>
+
+                        <div className="campo-formulario">
+                            <label>Data de nascimento <span className="opcional">(opcional)</span></label>
+                            <input
+                                type="date"
+                                value={dataNascimento}
+                                onChange={(e) => setDataNascimento(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="campo-formulario">
+                        <label>Observação <span className="opcional">(opcional)</span></label>
+                        <textarea
+                            rows="3"
+                            maxLength="500"
+                            value={observacao}
+                            onChange={(e) => setObservacao(e.target.value)}
+                            placeholder="Ex.: lesão no joelho direito, evitar agachamento profundo"
+                        />
+                        <small className="contador">{observacao.length}/500</small>
                     </div>
 
                     <button type="submit" disabled={salvando}>

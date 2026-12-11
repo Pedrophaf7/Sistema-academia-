@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import CampoTexto from '../components/CampoTexto'
 import Botao from '../components/Botao'
+import Mensagem from '../components/Mensagem'
 import './Login.css'
 
 function Login() {
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
+    const [erro, setErro] = useState('')
 
     const navegar = useNavigate()
 
@@ -33,13 +35,16 @@ function Login() {
     async function entrar(evento) {
         evento.preventDefault()
 
+        // Apaga o erro da tentativa anterior
+        setErro('')
+
         const { error } = await supabase.auth.signInWithPassword({
             email: email,
             password: senha
         })
 
         if (error) {
-            alert('E-mail ou senha incorretos!')
+            setErro('E-mail ou senha incorretos. Confira e tente de novo.')
             return
         }
 
@@ -63,6 +68,8 @@ function Login() {
             <form className="formulario-login" onSubmit={entrar}>
                 <h2>Entrar</h2>
                 <p className="login-subtitulo">Acesse com seu e-mail e senha.</p>
+
+                <Mensagem tipo="erro" texto={erro} />
 
                 <CampoTexto
                     label="E-mail"
